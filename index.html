@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Jarvis Mini App</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root { color-scheme: dark; --bg:#05070d; --card:#111827; --text:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; --ok:#22c55e; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif; background:radial-gradient(circle at top, #1e3a8a 0, var(--bg) 45%); color:var(--text); min-height:100vh; padding:20px; }
+    .wrap { max-width:720px; margin:0 auto; }
+    .hero { padding:26px; border:1px solid rgba(148,163,184,.25); border-radius:28px; background:linear-gradient(145deg, rgba(17,24,39,.92), rgba(15,23,42,.72)); box-shadow:0 24px 80px rgba(0,0,0,.45); }
+    .badge { display:inline-flex; gap:8px; align-items:center; padding:8px 12px; border-radius:999px; background:rgba(56,189,248,.12); color:#bae6fd; font-size:13px; border:1px solid rgba(56,189,248,.25); }
+    h1 { font-size:38px; line-height:1; margin:20px 0 8px; letter-spacing:-1.8px; }
+    p { color:var(--muted); line-height:1.55; }
+    .grid { display:grid; grid-template-columns:1fr; gap:14px; margin-top:20px; }
+    .card { padding:16px; background:rgba(15,23,42,.8); border:1px solid rgba(148,163,184,.18); border-radius:20px; }
+    audio { width:100%; margin-top:8px; }
+    button, a.button { display:inline-flex; align-items:center; justify-content:center; gap:8px; width:100%; padding:14px 16px; margin-top:12px; border-radius:16px; border:0; color:#04111f; background:linear-gradient(135deg, var(--accent), #a7f3d0); font-weight:800; text-decoration:none; cursor:pointer; }
+    .secondary { background:#1f2937 !important; color:#e5e7eb !important; border:1px solid rgba(148,163,184,.2) !important; }
+    .transcript { white-space:pre-wrap; max-height:270px; overflow:auto; font-size:14px; color:#dbeafe; }
+    .small { font-size:12px; color:#64748b; }
+    .status { color:var(--ok); font-weight:700; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <span class="badge">⚡ Telegram Mini App · Supertonic Voice</span>
+      <h1>Jarvis Setup Companion</h1>
+      <p>Open-source Jarvis assistant packaged for Telegram. Audio was extracted from the Instagram reel, transcribed locally with Whisper, then re-voiced with pharma6's local Supertonic TTS.</p>
+      <p class="status" id="tgStatus">Launching...</p>
+      <div class="grid">
+        <div class="card">
+          <strong>Supertonic Jarvis Voice</strong>
+          <p>Local TTS version generated on pharma6.</p>
+          <audio controls preload="metadata" src="assets/supertonic-jarvis-voice.mp3"></audio>
+        </div>
+        <div class="card">
+          <strong>Original reel audio</strong>
+          <p>Downloaded from the supplied Instagram Reel URL.</p>
+          <audio controls preload="metadata" src="assets/original-instagram-audio.mp3"></audio>
+        </div>
+        <div class="card">
+          <strong>Transcript</strong>
+          <div class="transcript" id="transcript">Hey Jarvis, what's up? Welcome home sir. Congratulations on the new client for your sass app. I'm going to show you how to get this on your computer or free and the whole thing is open source so you can read the code, change it and make it yours. Before anything works you need VS code or cursor and Python. Grab the project from GitHub, click code, download zip, extract it and you'll see all the files you need for the project to work. It's open source so anyone can fork it and tweak it. Open VS code or cursor, click the open folder button and click the folder you just extracted. Open the terminal and run this install command. This pulls everything you need for the project to run. For the Jarvis voice you need a level app, create an API key, pick a voice and copy the voice ID. Create a.emv file in the same folder as Jarvis.py, paste your key, your voice ID and save it. Run Python Jarvis.py and you should see it listening for claps. Clap twice quick like this. If Spotify, Chrome, the voice, and cursor all fire, you're good and that's how you get Jarvis on your computer. Want the full PDF with every link and step? Comment Jarvis below and I'll send it to you.</div>
+          <button onclick="copyTranscript()">Copy transcript</button>
+        </div>
+        <div class="card">
+          <strong>Source</strong>
+          <p>Based on hectorg2211/jarvis desktop clap listener. This mini app ships the transcript, local TTS voice, and setup notes for Telegram.</p>
+          <a class="button secondary" href="source/JARVIS_README.md">View Jarvis README</a>
+        </div>
+      </div>
+      <p class="small">Built by Hermes on pharma6. No paid TTS used.</p>
+    </section>
+  </main>
+  <script>
+    const tg = window.Telegram && window.Telegram.WebApp;
+    if (tg) { tg.ready(); tg.expand(); document.getElementById('tgStatus').textContent = 'Telegram WebApp ready'; }
+    else { document.getElementById('tgStatus').textContent = 'Open this link inside Telegram for Mini App mode'; }
+    function copyTranscript() { navigator.clipboard.writeText(document.getElementById('transcript').textContent); if (tg) tg.showAlert('Transcript copied'); }
+  </script>
+</body>
+</html>
